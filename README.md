@@ -114,7 +114,7 @@ Initial release.
 
 ## Authors
 
-- Jacob P Evans - <jevans@visicoretech.com>
+- Jacob Evans - <jevans@visicoretech.com>
 - VisiCore Tech - <CriblPacks@VisiCoreTech.com>
 
 ## Contributing to the Pack
