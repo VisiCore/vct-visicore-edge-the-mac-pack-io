@@ -41,9 +41,15 @@ Some events may arrive twice after a Mac reconnects.
 
 ### Apple Unified Logs
 
-Start with the first two. Each Unified Logs Source you turn on adds some CPU
-use. To collect everything through one Source, turn on `vct_in_macos_ul_all`
-instead. Don't combine it with the others, or events arrive twice.
+Choose one of these two options:
+
+- **All in one:** turn on only `vct_in_macos_ul_all`. It uses far less
+  CPU than all six separate Sources.
+- **Pick your own:** turn on only the separate Sources you need. Start with the
+  first two.
+
+**Don't turn on `vct_in_macos_ul_all` together with any other Source in this
+table.** Events would arrive twice. See [Performance](#performance).
 
 | Source | Collects | Turn on |
 | --- | --- | --- |
@@ -53,7 +59,7 @@ instead. Don't combine it with the others, or events arrive twice.
 | `vct_in_macos_ul_application_firewall` | Blocked connections and firewall changes | If you use the macOS firewall |
 | `vct_in_macos_ul_volume_mounts` | Disk images and Mac-formatted drives opened and ejected | To track software from disk images |
 | `vct_in_macos_ul_stability` | Crashes, memory pressure, and overheating | For IT health data |
-| `vct_in_macos_ul_all` | Everything above, all with the security `datatype` | Instead of the six above |
+| `vct_in_macos_ul_all` | Everything above, all with the security `datatype` | Alone, instead of the six above |
 
 ### Log files
 
@@ -74,6 +80,21 @@ each Source.
 
 If a log file Source collects nothing, Edge may need Full Disk Access. The Pack
 includes an [example MDM profile][mdm] for that.
+
+## Performance
+
+Each Unified Logs Source reads the macOS log on its own, so fewer Sources use
+less CPU. We measured Cribl Edge on two Macs with 16-core Apple M4 Max chips:
+
+| Unified Logs Sources on | CPU, share of one core |
+| --- | --- |
+| None | About 1% |
+| `vct_in_macos_ul_all` | 5% to 7% |
+| All six separate Sources | 21% to 25% |
+
+100% means one full core, not the whole Mac. The macOS logging process, `logd`,
+also works harder: about 1 more point with the combined Source, and 8 to 9 more
+with six. Memory use was about the same. Slower Macs can use more.
 
 ## Fields
 
