@@ -1,0 +1,66 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+description: Adds OCSF macOS/product metadata.
+functions:
+  - id: comment
+    description: Adds OCSF macOS/product metadata.
+    filter: "true"
+    disabled: false
+    conf:
+      comment: >-
+        Handles crash and memory events from Apple Unified Logs. Adds the OCSF version, product, and operating system without replacing existing values. Optionally sets the Splunk sourcetype and index. Then writes all fields into _raw as JSON.
+  - id: eval
+    description: Adds OCSF defaults without overwriting existing values.
+    filter: "true"
+    disabled: false
+    conf:
+      add:
+        - name: metadata
+          value: >-
+            Object.assign({ version: '1.10.0' }, metadata, { product: Object.assign({ name: 'macOS', vendor_name: 'Apple' }, metadata && metadata.product) })
+        - name: device
+          value: >-
+            Object.assign({}, device, { os: Object.assign({ name: 'macOS', type_id: 300 }, device && device.os) })
+        - name: eventMessage
+          value: eventMessage || _raw
+  - id: eval
+    description: Sets sourcetype and index for Splunk. Off unless vct_enable_splunk_fields is true.
+    filter: C.vars.vct_enable_splunk_fields
+    disabled: false
+    conf:
+      add:
+        - name: sourcetype
+          value: datatype
+        - name: index
+          value: C.vars.vct_index_health
+  - id: serialize
+    description: Writes every collected and added field into _raw as JSON, so Destinations that send only _raw keep them
+    filter: "true"
+    disabled: false
+    conf:
+      type: json
+      dstField: _raw
+      fields:
+        - "!_*"
+        - "!host"
+        - "!source"
+        - "!sourcetype"
+        - "!index"
+        - "!datatype"
+        - "*"
+  - id: eval
+    description: Removes the top-level copies of the fields now in _raw
+    filter: "true"
+    disabled: false
+    conf:
+      keep:
+        - _*
+        - host
+        - source
+        - sourcetype
+        - index
+        - datatype
+      remove:
+        - "*"

@@ -1,0 +1,304 @@
+inputs:
+  # Verified predicates and references are in docs/predicates/identity-access.md.
+  vct_in_macos_ul_authentication:
+    type: apple_unified_logs
+    description: Collects screen unlocks and sign-ins, including SSH, Screen Sharing, and SMB.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    readMode: newest
+    predicate: >-
+      (process == "loginwindow" AND subsystem == "com.apple.loginwindow.logging"
+      AND eventMessage CONTAINS[c] "Screen unlock succeeded") OR
+      (processImagePath BEGINSWITH "/System/Library/CoreServices" AND process ==
+      "loginwindow" AND eventMessage CONTAINS[c] "INCORRECT") OR (process ==
+      "Jamf Connect" AND eventMessage CONTAINS[c] "Authentication failed") OR
+      (subsystem == "com.jamf.connect.login" AND eventMessage CONTAINS[c]
+      "Local auth success, allowing login for user") OR (subsystem ==
+      "com.jamf.connect.login" AND eventMessage CONTAINS[c]
+      "completeAuthFailed(shortName:isOtpRunning:error:completion") OR (process ==
+      "authd" AND subsystem == "com.apple.Authorization" AND category == "authd" AND
+      (eventMessage CONTAINS[c] "authentication failed" OR eventMessage CONTAINS[c]
+      "authentication succeeded")) OR (process == "coreauthd" AND subsystem ==
+      "com.apple.LocalAuthentication" AND category == "Server,Biometry" AND
+      (eventMessage CONTAINS[c] "authentication failed" OR eventMessage CONTAINS[c]
+      "authentication succeeded")) OR ((process == "AppSSOAgent" OR process ==
+      "AppSSODaemon") AND (eventMessage CONTAINS[c] "authentication failed" OR
+      eventMessage CONTAINS[c] "authentication succeeded")) OR
+      ((process == "sshd" OR process == "sshd-session" OR process == "sshd-auth")
+      AND (eventMessage CONTAINS "Accepted publickey" OR eventMessage CONTAINS
+      "Accepted password" OR eventMessage CONTAINS "Failed password" OR eventMessage
+      CONTAINS "Invalid user")) OR (process == "screensharingd" AND (eventMessage
+      CONTAINS[c] "authentication failed" OR eventMessage CONTAINS[c]
+      "authentication succeeded" OR eventMessage CONTAINS[c] "authenticated")) OR
+      (process == "smbd" AND (eventMessage CONTAINS[c] "authentication failed" OR
+      eventMessage CONTAINS[c] "authentication succeeded" OR eventMessage
+      CONTAINS[c] "authenticated"))
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_unified_logs
+
+  vct_in_macos_ul_stability:
+    type: apple_unified_logs
+    description: Collects macOS panic, memory pressure, thermal, and stability events.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    # Keep the exact expression in docs/predicates/health.md.
+    predicate: >-
+      (process == "kernel" AND (eventMessage CONTAINS[c] "jetsam" OR eventMessage
+      CONTAINS[c] "memorystatus" OR eventMessage CONTAINS[c] "low swap" OR
+      (eventMessage CONTAINS[c] "panic" AND NOT eventMessage CONTAINS
+      "Extensible paniclog not supported") OR eventMessage CONTAINS[c] "IOGPU" OR
+      eventMessage CONTAINS[c] "AGX" OR eventMessage CONTAINS[c] "thermal")) OR
+      eventMessage CONTAINS[c] "memory pressure" OR process == "DumpPanic" OR
+      process == "ReportCrash" OR process == "thermalmonitord" OR subsystem ==
+      "com.apple.thermalmonitord" OR eventMessage CONTAINS[c]
+      "userspace watchdog timeout" OR eventMessage CONTAINS[c] "GPU restart" OR
+      eventMessage CONTAINS[c] "gpu hang"
+    readMode: newest
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_health
+
+  vct_in_macos_file_system_log:
+    type: file
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    description: Collects new messages from the macOS system log.
+    mode: manual
+    interval: 60
+    path: $CRIBL_VCT_LOG_ROOT/var/log
+    depth: 0
+    filenames:
+      - "*/system.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_syslog_files
+
+  vct_in_macos_file_install_log:
+    type: file
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    description: Collects new installer and software update messages.
+    mode: manual
+    interval: 60
+    path: $CRIBL_VCT_LOG_ROOT/var/log
+    depth: 0
+    filenames:
+      - "*/install.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_syslog_files
+
+  vct_in_macos_file_sudo_log:
+    type: file
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    description: Collects new sudo records when the host uses a dedicated sudo log.
+    mode: manual
+    interval: 60
+    path: $CRIBL_VCT_LOG_ROOT/var/log
+    depth: 0
+    filenames:
+      - "*/sudo.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_syslog_files
+
+  vct_in_macos_file_wifi_log:
+    type: file
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    description: Collects new macOS Wi-Fi diagnostic messages on hosts that write wifi.log.
+    mode: manual
+    interval: 60
+    path: $CRIBL_VCT_LOG_ROOT/var/log
+    depth: 0
+    filenames:
+      - "*/wifi.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_syslog_files
+
+  # Joins five predicates from docs/predicates with OR: XProtect, log tampering,
+  # system extensions, login items persistence, and MDM profiles.
+  vct_in_macos_ul_system_security:
+    type: apple_unified_logs
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    description: Collects malware detections, log tampering, and changes to system extensions, login items, and MDM profiles.
+    readMode: newest
+    predicate: >-
+      (process BEGINSWITH "XProtect" AND (eventMessage CONTAINS[c] "detected" OR
+      eventMessage CONTAINS[c] "remediation")) OR
+      (process == "log" AND subsystem == "com.apple.log" AND (eventMessage CONTAINS
+      "erase" OR (eventMessage CONTAINS "config" AND (eventMessage CONTAINS "--mode"
+      OR eventMessage CONTAINS "--subsystem" OR eventMessage CONTAINS "--level" OR
+      eventMessage CONTAINS "--persist" OR eventMessage CONTAINS "--reset")))) OR
+      (process == "sysextd" AND (eventMessage CONTAINS[c] "activated" OR
+      eventMessage CONTAINS[c] "activation" OR eventMessage CONTAINS[c] "approval"
+      OR eventMessage CONTAINS[c] "approved" OR eventMessage CONTAINS[c]
+      "rejected")) OR (process == "kernelmanagerd" AND eventMessage CONTAINS
+      "Received kext load notification") OR
+      (process == "backgroundtaskmanagementd" AND subsystem ==
+      "com.apple.backgroundtaskmanagement" AND category == "main" AND (eventMessage
+      CONTAINS "registerLaunchItem:" OR eventMessage CONTAINS
+      "unregisterLaunchItem:" OR eventMessage CONTAINS "Adding item") AND NOT
+      (eventMessage CONTAINS "found existing item" OR eventMessage CONTAINS
+      "checking for an updated" OR eventMessage BEGINSWITH
+      "registerLaunchItem: uid=")) OR
+      (subsystem == "com.apple.ManagedClient" AND eventMessage CONTAINS
+      "Removed configuration profile: MDM Profile" AND eventMessage CONTAINS
+      "Source: Manual") OR (subsystem == "com.apple.ManagedClient" AND (eventMessage
+      CONTAINS[c] "Installed configuration profile" OR eventMessage CONTAINS[c]
+      "Installing configuration profile" OR eventMessage CONTAINS[c]
+      "Profile installed") AND NOT eventMessage CONTAINS
+      "checking installed configuration profiles")
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_unified_logs
+
+  vct_in_macos_ul_tcc_privacy:
+    type: apple_unified_logs
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    description: Records app permissions that are added, changed, or reset.
+    readMode: newest
+    predicate: >-
+      process == "tccd" AND subsystem == "com.apple.TCC" AND eventMessage
+      BEGINSWITH "Publishing <TCCDEvent:"
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_unified_logs
+
+  vct_in_macos_ul_application_firewall:
+    type: apple_unified_logs
+    description: Collects application firewall deny and configuration events.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    readMode: newest
+    predicate: >-
+      (process == "socketfilterfw" AND subsystem ==
+      "com.apple.ALF.ApplicationFirewall" AND category == "fw" AND (eventMessage
+      CONTAINS[c] "blocked" OR eventMessage CONTAINS[c] "denied" OR eventMessage
+      CONTAINS[c] "Starting Application Firewall" OR eventMessage CONTAINS[c]
+      "Stopping Application Firewall")) OR (process == "socketfilterfw" AND
+      subsystem == "com.apple.ALF.ApplicationFirewall" AND category == "message" AND
+      eventMessage CONTAINS[c]
+      "Application firewall preferences saved successfully")
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_unified_logs
+
+  vct_in_macos_ul_volume_mounts:
+    type: apple_unified_logs
+    description: Collects mounts and unmounts of Mac-formatted disk images and drives.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    readMode: newest
+    predicate: >-
+      process == "kernel" AND ((eventMessage BEGINSWITH "apfs_log_op_with_proc" AND
+      (eventMessage CONTAINS " mount-complete volume " OR eventMessage CONTAINS
+      " unmounting volume ") AND NOT eventMessage CONTAINS "com.apple.TimeMachine")
+      OR eventMessage BEGINSWITH "hfs: mounted " OR eventMessage BEGINSWITH
+      "hfs: unmount initiated on ")
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_unified_logs
+
+  vct_in_macos_file_jamf_pro:
+    type: file
+    description: Collects Jamf Pro client logs from /var/log/jamf.log.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    mode: manual
+    interval: 60
+    path: "$CRIBL_VCT_LOG_ROOT/var/log"
+    depth: 0
+    filenames:
+      - "*/jamf.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_agent_text_files
+
+  vct_in_macos_file_jamf_protect:
+    type: file
+    description: Collects Jamf Protect JSON events from /var/log/JamfProtect.log.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    mode: manual
+    interval: 60
+    path: "$CRIBL_VCT_LOG_ROOT/var/log"
+    depth: 0
+    filenames:
+      - "*/JamfProtect.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_json_files
+
+  vct_in_macos_file_munki:
+    type: file
+    description: Collects Munki software update and install log files.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    mode: manual
+    interval: 60
+    path: "$CRIBL_VCT_LOG_ROOT/Library/Managed Installs/Logs"
+    depth: 0
+    filenames:
+      - "*/ManagedSoftwareUpdate.log"
+      - "*/Install.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_agent_text_files
+
+  vct_in_macos_file_osquery:
+    type: file
+    description: Collects osquery filesystem results and snapshot JSON records.
+    disabled: true
+    sendToRoutes: true
+    pqEnabled: false
+    streamtags: []
+    mode: manual
+    interval: 60
+    path: "$CRIBL_VCT_LOG_ROOT/var/log/osquery"
+    depth: 0
+    filenames:
+      - "*/osqueryd.results.log"
+      - "*/osqueryd.snapshots.log"
+    tailOnly: true
+    metadata:
+      - name: datatype
+        value: C.vars.vct_datatype_macos_json_files

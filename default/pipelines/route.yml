@@ -1,0 +1,72 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: vct_macos_health
+    name: vct_macos_health
+    final: true
+    disabled: false
+    pipeline: vct_macos_health
+    description: macOS health telemetry Sources
+    enableOutputExpression: false
+    filter: datatype==C.vars.vct_datatype_macos_health
+    clones: []
+    output: __group
+    targetContext: group
+  - id: vct_macos_unified_logs
+    name: vct_macos_unified_logs
+    final: true
+    disabled: false
+    pipeline: vct_macos_unified_logs
+    description: Security and agent telemetry from macOS Unified Logs.
+    enableOutputExpression: false
+    filter: datatype==C.vars.vct_datatype_macos_unified_logs
+    clones: []
+    output: __group
+    targetContext: group
+  - id: vct_macos_syslog_files
+    name: vct_macos_syslog_files
+    final: true
+    disabled: false
+    pipeline: vct_macos_syslog_files
+    description: macOS system, install, sudo, and Wi-Fi file logs
+    enableOutputExpression: false
+    filter: datatype==C.vars.vct_datatype_macos_syslog_files
+    clones: []
+    output: __group
+    targetContext: group
+  - id: vct_macos_agent_text_files
+    name: vct_macos_agent_text_files
+    final: true
+    disabled: false
+    pipeline: vct_macos_agent_text_files
+    description: Vendor management and security agent text logs
+    enableOutputExpression: false
+    filter: datatype==C.vars.vct_datatype_macos_agent_text_files
+    clones: []
+    output: __group
+    targetContext: group
+  - id: vct_macos_json_files
+    name: vct_macos_json_files
+    final: true
+    disabled: false
+    pipeline: vct_macos_json_files
+    description: Jamf Protect and osquery JSON logs
+    enableOutputExpression: false
+    filter: datatype==C.vars.vct_datatype_macos_json_files
+    clones: []
+    output: __group
+    targetContext: group
+  - id: default
+    name: Default
+    final: true
+    disabled: false
+    pipeline: passthru
+    description: Catch-all route for events without a datatype pipeline
+    enableOutputExpression: false
+    filter: "true"
+    clones: []
+    output: __group
+    targetContext: group
+output: default
+streamtags: []
