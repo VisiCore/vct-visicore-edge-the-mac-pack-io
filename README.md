@@ -78,8 +78,8 @@ By default, log file Sources check for new lines every 60 seconds and skip
 lines that were there before. You can change the folder and the interval in
 each Source.
 
-If a log file Source collects nothing, Edge may need Full Disk Access. The Pack
-includes an [example MDM profile][mdm] for that.
+If a log file Source collects nothing, check that Edge can read the file. Only
+root and admin accounts can read some macOS logs, such as `system.log`.
 
 ## Performance
 
@@ -147,7 +147,6 @@ This Pack uses the following license: [Apache 2.0][license].
 [latest]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/releases/latest
 [badge-license]: https://img.shields.io/github/license/VisiCore/vct-visicore-edge-the-mac-pack-io
 [license]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/blob/main/LICENSE
-[mdm]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/blob/main/data/mdm/pppc.mobileconfig
 [ocsf]: https://schema.ocsf.io/
 [queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
 [repo]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io
