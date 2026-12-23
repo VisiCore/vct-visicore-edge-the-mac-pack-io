@@ -91,6 +91,13 @@ less CPU. For example, on a recent Mac:
 
 Your numbers depend on the Mac and how busy it is.
 
+## Extensions
+
+Two optional Packs add more readings. Install only the ones you need:
+
+- [Power][power]: battery health and thermal conditions.
+- [GPU][gpu]: GPU use, power, temperatures, and memory on Apple silicon Macs.
+
 ## Fields
 
 Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
@@ -146,8 +153,10 @@ This Pack uses the following license: [Apache 2.0][license].
 [badge-latest]: https://img.shields.io/github/v/release/VisiCore/vct-visicore-edge-the-mac-pack-io
 [latest]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/releases/latest
 [badge-license]: https://img.shields.io/github/license/VisiCore/vct-visicore-edge-the-mac-pack-io
+[gpu]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-gpu-io
 [license]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/blob/main/LICENSE
 [ocsf]: https://schema.ocsf.io/
+[power]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-power-io
 [queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
 [repo]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io
 [upgrade]: https://docs.cribl.io/edge/packs/#upgrading
