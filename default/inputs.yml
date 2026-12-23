@@ -1,7 +1,7 @@
 inputs:
   vct_in_macos_ul_all:
     type: apple_unified_logs
-    description: Collects everything the other six Unified Logs Sources collect. Use it instead of them, not with them.
+    description: Collects everything the other six Unified Logs Sources collect. If you turn this on, do NOT turn on any other vct_in_macos_ul Source, or events arrive twice.
     disabled: true
     sendToRoutes: true
     pqEnabled: false
