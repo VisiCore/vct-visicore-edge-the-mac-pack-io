@@ -39,11 +39,13 @@ Some events may arrive twice after a Mac reconnects.
 
 ## Sources
 
+### Apple Unified Logs
+
 Start with the first two. Each Unified Logs Source you turn on adds some CPU
 use. To collect everything through one Source, turn on `vct_in_macos_ul_all`
 instead. Don't combine it with the others, or events arrive twice.
 
-| Apple Unified Logs Source | Collects | Turn on |
+| Source | Collects | Turn on |
 | --- | --- | --- |
 | `vct_in_macos_ul_authentication` | Screen unlocks, and SSH, Screen Sharing, and SMB logins | Always |
 | `vct_in_macos_ul_system_security` | Malware detections, log tampering, and changes to system extensions, login items, and MDM profiles | Always |
@@ -53,7 +55,9 @@ instead. Don't combine it with the others, or events arrive twice.
 | `vct_in_macos_ul_stability` | Crashes, memory pressure, and overheating | For IT health data |
 | `vct_in_macos_ul_all` | Everything above, all with the security `datatype` | Instead of the six above |
 
-| Log file Source | Reads by default |
+### Log files
+
+| Source | Reads by default |
 | --- | --- |
 | `vct_in_macos_file_system_log` | `/var/log/system.log` |
 | `vct_in_macos_file_install_log` | `/var/log/install.log` |
