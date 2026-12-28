@@ -54,7 +54,7 @@ table.** Events would arrive twice. See [Performance](#performance).
 | `vct_in_macos_file_jamf_pro` | `/var/log/jamf.log` |
 | `vct_in_macos_file_jamf_protect` | `/var/log/JamfProtect.log` |
 | `vct_in_macos_file_munki` | Munki logs in `/Library/Managed Installs/Logs` |
-| `vct_in_macos_file_osquery` | osquery results in `/var/log/osquery` |
+| `vct_in_macos_file_osquery` | osquery results and snapshots in `/var/log/osquery` |
 
 By default, log file Sources check for new lines every 60 seconds and skip
 lines that were there before. You can change the folder and the interval in
@@ -100,7 +100,7 @@ all other events.
 
 | Variable | Default index | Used for |
 | --- | --- | --- |
-| `vct_index_security` | `macos_security` | Security events and log files |
+| `vct_index_security` | `macos_security` | All other events |
 | `vct_index_health` | `os` | Events from `vct_in_macos_ul_stability` |
 
 ## Upgrades
