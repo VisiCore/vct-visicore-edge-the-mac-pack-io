@@ -10,7 +10,7 @@ functions:
     disabled: false
     conf:
       comment: >-
-        Handles Jamf Protect and osquery JSON logs. Adds the OCSF version, product, and operating system, plus the OCSF class and Sigma category where they apply, without replacing existing values. Optionally sets the Splunk sourcetype and index.
+        Handles Jamf Protect and osquery JSON logs. Adds the OCSF version, product, and operating system, plus the OCSF class and Sigma category where they apply, without replacing existing values. Sets the datatype of osquery events. Optionally sets the Splunk sourcetype and index.
   - id: eval
     description: Looks up the OCSF and Sigma values for this Source
     filter: "true"
@@ -19,10 +19,8 @@ functions:
       add:
         - name: __ocsf
           value: >-
-            ({
-              vct_in_macos_file_jamf_protect: { product: 'Jamf Protect', vendor: 'Jamf', category_uid: 2, class_uid: 2004, sigma: 'antivirus' },
-              vct_in_macos_file_osquery: { product: 'osquery', vendor: 'osquery' },
-            }[typeof __inputId === 'string' ? __inputId.split('.').pop() : ''] || {})
+            __packsource=='vct-visicore-edge-the-mac-pack-io.macos_file_jamf_protect' ? { product: 'Jamf Protect', vendor: 'Jamf', category_uid: 2, class_uid: 2004, sigma: 'antivirus' } :
+              __packsource=='vct-visicore-edge-the-mac-pack-io.macos_file_osquery' ? { product: 'osquery', vendor: 'osquery' } : {}
   - id: eval
     description: Adds OCSF defaults without overwriting existing values, plus Source class and Sigma values where mapped.
     filter: "true"
@@ -46,6 +44,14 @@ functions:
             (vct_sigma_category === null || typeof vct_sigma_category === 'undefined') ? __ocsf.sigma : vct_sigma_category
       remove:
         - __ocsf
+  - id: eval
+    description: Sets the datatype of osquery events to the sourcetype that Splunk's osquery add-on uses
+    filter: "__packsource=='vct-visicore-edge-the-mac-pack-io.macos_file_osquery'"
+    disabled: false
+    conf:
+      add:
+        - name: datatype
+          value: "/snapshots.log$/.test(source) ? C.vars.vct_datatype_osquery_snapshots : C.vars.vct_datatype_osquery_results"
   - id: eval
     description: Sets sourcetype and index for Splunk. Off unless vct_enable_splunk_fields is true.
     filter: C.vars.vct_enable_splunk_fields
