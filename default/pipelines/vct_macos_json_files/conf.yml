@@ -19,10 +19,8 @@ functions:
       add:
         - name: __ocsf
           value: >-
-            ({
-              vct_in_macos_file_jamf_protect: { product: 'Jamf Protect', vendor: 'Jamf', category_uid: 2, class_uid: 2004, sigma: 'antivirus' },
-              vct_in_macos_file_osquery: { product: 'osquery', vendor: 'osquery' },
-            }[typeof __inputId === 'string' ? __inputId.split('.').pop() : ''] || {})
+            __packsource==C.vars._vct_packsource_macos_file_jamf_protect ? { product: 'Jamf Protect', vendor: 'Jamf', category_uid: 2, class_uid: 2004, sigma: 'antivirus' } :
+              __packsource==C.vars._vct_packsource_macos_file_osquery ? { product: 'osquery', vendor: 'osquery' } : {}
   - id: eval
     description: Adds OCSF defaults without overwriting existing values, plus Source class and Sigma values where mapped.
     filter: "true"
@@ -48,7 +46,7 @@ functions:
         - __ocsf
   - id: eval
     description: Sets the datatype of osquery events to the sourcetype that Splunk's osquery add-on uses
-    filter: __packsource=='vct-visicore-edge-the-mac-pack-io.macos_file_osquery'
+    filter: __packsource==C.vars._vct_packsource_macos_file_osquery
     disabled: false
     conf:
       add:

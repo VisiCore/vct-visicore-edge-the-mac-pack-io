@@ -18,7 +18,7 @@ functions:
     conf:
       add:
         - name: __ocsf
-          value: "({ vct_in_macos_file_jamf_pro: { product: 'Jamf Pro', vendor: 'Jamf' }, vct_in_macos_file_munki: { product: 'Munki', vendor: 'Munki' } }[typeof __inputId === 'string' ? __inputId.split('.').pop() : ''] || {})"
+          value: "__packsource==C.vars._vct_packsource_macos_file_jamf_pro ? { product: 'Jamf Pro', vendor: 'Jamf' } : __packsource==C.vars._vct_packsource_macos_file_munki ? { product: 'Munki', vendor: 'Munki' } : {}"
   - id: eval
     description: Adds OCSF defaults without overwriting existing values.
     filter: "true"
