@@ -48,6 +48,7 @@ functions:
         - "!source"
         - "!sourcetype"
         - "!index"
+        - "!datatype"
         - "*"
   - id: eval
     description: Removes the top-level copies of the fields now in _raw
@@ -60,5 +61,6 @@ functions:
         - source
         - sourcetype
         - index
+        - datatype
       remove:
         - "*"
