@@ -10,31 +10,14 @@ default, so you turn on only what you need.
 
 ## Deployment
 
-1. In your Fleet, open **More > Packs**. On a single Edge Node, open
-   **Processing > Packs**.
-2. Select **Add Pack > Import from URL** and paste this address:
+1. Turn on the Sources you need.
+2. Route the events to your Destination by `__packsource`.
 
-   ```text
-   https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/releases/latest/download/vct-visicore-edge-the-mac-pack-io.crbl
-   ```
+Every Source sets `__packsource` to the Pack ID and the Source name without
+`vct_in_`, for example `vct-visicore-edge-the-mac-pack-io.macos_ul_all`.
 
-3. Open the Pack's **Sources** and turn on the ones you need.
-4. Commit and deploy, then check each Source's **Live Data**.
-
-The Pack includes Sources but no Destination. Its events go to your Fleet's own
-Routes, so one of those must send them to your Destination. Don't also select
-the Pack as a Pipeline in a Fleet Route: its events would be processed twice.
-
-### Macs that go offline
-
-Cribl can lose the Pack's events while a Mac is offline. To keep them, turn on a
-[persistent queue][queue] in your Destination:
-
-- Set **Backpressure behavior** to **Persistent Queue**.
-- In **Persistent Queue Settings**, set **Mode** to **Always On**.
-
-Even with a queue, a Cribl HTTP Destination that uses TLS can lose events while
-a Mac has no network at all. Some events may arrive twice after a Mac reconnects.
+Don't select this Pack as a Pipeline in one of your Routes. Its events would be
+processed twice.
 
 ## Sources
 
@@ -58,7 +41,7 @@ table.** Events would arrive twice. See [Performance](#performance).
 | `vct_in_macos_ul_application_firewall` | Blocked connections and firewall changes | If you use the macOS firewall |
 | `vct_in_macos_ul_volume_mounts` | Disk images and Mac-formatted drives opened and ejected | To track software from disk images |
 | `vct_in_macos_ul_stability` | Crashes, memory pressure, and overheating | For IT health data |
-| `vct_in_macos_ul_all` | Everything above, all with the security `datatype` | Alone, instead of the six above |
+| `vct_in_macos_ul_all` | Everything above | Alone, instead of the six above |
 
 ### Log files
 
@@ -99,23 +82,26 @@ Two optional Packs add more readings. Install only the ones you need:
 
 ## Fields
 
-Every Source sets a `datatype`, and the Pack's Routes use it. To use your own
-names, change the `vct_datatype_…` values under **Knowledge > Variables**. The
-Routes follow.
+Events get standard [OCSF][ocsf] fields where they apply, such as `class_uid`.
 
-Where they apply, events also get standard [OCSF][ocsf] fields, such as
-`class_uid`.
+osquery events also get a `datatype`, which matches the `sourcetype` in
+[Splunk's osquery add-on][ta-osquery]:
+
+| Variable | Default |
+| --- | --- |
+| `vct_datatype_osquery_results` | `osquery:results` |
+| `vct_datatype_osquery_snapshots` | `osquery:snapshots` |
 
 ### If you use Splunk
 
-Splunk stores events in an `index` and labels them with a `sourcetype`. The
-Pack leaves both out by default. To add them, set `vct_enable_splunk_fields` to
-`true`. The `sourcetype` is then the same as the `datatype`.
+Set `vct_enable_splunk_fields` to `true` to add an `index` and a `sourcetype`.
+The `sourcetype` is the `datatype` for osquery events, and `__packsource` for
+all other events.
 
 | Variable | Default index | Used for |
 | --- | --- | --- |
 | `vct_index_security` | `macos_security` | Security events and log files |
-| `vct_index_health` | `os` | Stability events |
+| `vct_index_health` | `os` | Events from `vct_in_macos_ul_stability` |
 
 ## Upgrades
 
@@ -123,14 +109,13 @@ See [Upgrade an Existing Pack][upgrade] in the Cribl docs.
 
 ## Release Notes
 
-### Version 1.0.0
+### Version 0.8.4 - 2026-12-28
 
-Initial release.
-
+- Initial release
 - Six Apple Unified Logs Sources for logins, system security, app privacy,
-  firewall, disk images, and stability, and one that combines all six.
-- Eight log file Sources for macOS, Jamf Pro, Jamf Protect, Munki, and osquery.
-- OCSF fields, and optional Splunk fields.
+  firewall, disk images, and stability, and one that combines all six
+- Eight log file Sources for macOS, Jamf Pro, Jamf Protect, Munki, and osquery
+- OCSF fields, and optional Splunk fields
 - Sample events for every Pipeline. Personal details are replaced with example
   values. The Jamf Protect samples come from Jamf, under the MIT license.
 
@@ -156,6 +141,6 @@ This Pack uses the following license: [Apache 2.0][license].
 [license]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io/blob/main/LICENSE
 [ocsf]: https://schema.ocsf.io/
 [power]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-power-io
-[queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
 [repo]: https://github.com/VisiCore/vct-visicore-edge-the-mac-pack-io
+[ta-osquery]: https://github.com/splunk/TA-osquery
 [upgrade]: https://docs.cribl.io/edge/packs/#upgrading

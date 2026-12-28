@@ -4,6 +4,12 @@ Cribl Edge pack `vct-visicore-edge-the-mac-pack-io` ("VisiCore - The Mac Pack").
 
 Follow the [VisiCore pack rules][rules]. These rules are only for this pack.
 
+## Labels
+
+Use `__packsource` where the VisiCore rules say `datatype`: in Sources, Routes,
+and the README. Set `datatype` only for data that has a real Splunk `sourcetype`,
+such as `osquery:results`.
+
 ## Apple Unified Logs
 
 - Each Unified Logs Source reads the macOS log on its own, so every extra
