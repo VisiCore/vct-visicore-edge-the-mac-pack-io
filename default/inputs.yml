@@ -86,7 +86,7 @@ inputs:
       eventMessage CONTAINS[c] "gpu hang")
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_all
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_all'"
   vct_in_macos_ul_authentication:
     type: apple_unified_logs
     description: Collects screen unlocks and sign-ins, including SSH, Screen Sharing, and SMB.
@@ -124,7 +124,7 @@ inputs:
       CONTAINS[c] "authenticated"))
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_authentication
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_authentication'"
 
   vct_in_macos_ul_stability:
     type: apple_unified_logs
@@ -147,7 +147,7 @@ inputs:
     readMode: newest
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_stability
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_stability'"
 
   vct_in_macos_file_system_log:
     type: file
@@ -165,7 +165,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_system_log
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_system_log'"
 
   vct_in_macos_file_install_log:
     type: file
@@ -183,7 +183,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_install_log
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_install_log'"
 
   vct_in_macos_file_sudo_log:
     type: file
@@ -201,7 +201,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_sudo_log
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_sudo_log'"
 
   vct_in_macos_file_wifi_log:
     type: file
@@ -219,7 +219,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_wifi_log
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_wifi_log'"
   vct_in_macos_ul_system_security:
     type: apple_unified_logs
     disabled: true
@@ -256,7 +256,7 @@ inputs:
       "checking installed configuration profiles")
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_system_security
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_system_security'"
 
   vct_in_macos_ul_tcc_privacy:
     type: apple_unified_logs
@@ -271,7 +271,7 @@ inputs:
       BEGINSWITH "Publishing <TCCDEvent:"
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_tcc_privacy
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_tcc_privacy'"
 
   vct_in_macos_ul_application_firewall:
     type: apple_unified_logs
@@ -292,7 +292,7 @@ inputs:
       "Application firewall preferences saved successfully")
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_application_firewall
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_application_firewall'"
 
   vct_in_macos_ul_volume_mounts:
     type: apple_unified_logs
@@ -310,7 +310,7 @@ inputs:
       "hfs: unmount initiated on ")
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_ul_volume_mounts
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_ul_volume_mounts'"
 
   vct_in_macos_file_jamf_pro:
     type: file
@@ -328,7 +328,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_jamf_pro
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_jamf_pro'"
 
   vct_in_macos_file_jamf_protect:
     type: file
@@ -346,7 +346,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_jamf_protect
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_jamf_protect'"
 
   vct_in_macos_file_munki:
     type: file
@@ -365,7 +365,7 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_munki
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_munki'"
 
   vct_in_macos_file_osquery:
     type: file
@@ -384,4 +384,4 @@ inputs:
     tailOnly: true
     metadata:
       - name: __packsource
-        value: C.vars._vct_packsource_macos_file_osquery
+        value: "'vct-visicore-edge-the-mac-pack-io.macos_file_osquery'"
