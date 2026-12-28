@@ -32,7 +32,7 @@ functions:
     conf:
       add:
         - name: sourcetype
-          value: __packsource
+          value: datatype
         - name: index
           value: C.vars.vct_index_health
   - id: serialize

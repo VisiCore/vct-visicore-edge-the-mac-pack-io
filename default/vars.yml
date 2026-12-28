@@ -10,7 +10,7 @@ vct_datatype_osquery_snapshots:
   value: "'osquery:snapshots'"
 vct_enable_splunk_fields:
   lib: custom
-  description: For Splunk only. Set to true to add index and sourcetype.
+  description: For Splunk only. Set to true to add sourcetype (copied from datatype) and index.
   type: boolean
   value: "false"
 vct_index_security:

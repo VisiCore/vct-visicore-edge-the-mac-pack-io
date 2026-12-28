@@ -10,6 +10,8 @@ Use `__packsource` where the VisiCore rules say `datatype`: in Sources, Routes,
 and the README. Set `datatype` only for data that has a real Splunk `sourcetype`,
 such as `osquery:results`.
 
+Set `sourcetype` only from `datatype`, never from `__packsource`.
+
 ## Apple Unified Logs
 
 - Each Unified Logs Source reads the macOS log on its own, so every extra

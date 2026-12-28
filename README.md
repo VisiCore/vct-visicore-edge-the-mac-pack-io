@@ -95,8 +95,8 @@ osquery events also get a `datatype`, which matches the `sourcetype` in
 ### If you use Splunk
 
 Set `vct_enable_splunk_fields` to `true` to add an `index` and a `sourcetype`.
-The `sourcetype` is the `datatype` for osquery events, and `__packsource` for
-all other events.
+The `sourcetype` is always the `datatype`. Only osquery events have one by
+default. For other events, add a `datatype` field to the Source.
 
 | Variable | Default index | Used for |
 | --- | --- | --- |

@@ -61,6 +61,6 @@ functions:
     conf:
       add:
         - name: sourcetype
-          value: datatype || __packsource
+          value: datatype
         - name: index
           value: C.vars.vct_index_security
